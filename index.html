@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Mundo Invertido 💘</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at center, #1b0000, #000000 70%);
+      font-family: 'Special Elite', monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      color: #ff4d6d;
+    }
+
+    .container {
+      text-align: center;
+    }
+
+    .titulo {
+      font-size: 2.6rem;
+      text-shadow: 0 0 15px rgba(255,77,109,0.6);
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-family: 'Special Elite', monospace;
+      font-size: 1.3rem;
+      padding: 10px 22px;
+      margin: 8px;
+      cursor: pointer;
+      border-radius: 8px;
+      background: transparent;
+      border: 2px solid #ff4d6d;
+      color: #ff4d6d;
+    }
+
+    img {
+      max-width: 80%;
+      border-radius: 12px;
+      box-shadow: 0 0 30px rgba(255,77,109,0.6);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container" id="fase1">
+    <div class="titulo">
+      Aqui no mundo invertido<br>
+      o sim é não…<br>
+      <span style="font-size:1.6rem;">
+        gostou do site? 💘
+      </span>
+    </div>
+
+    <button id="sim">SIM</button>
+    <button id="nao">NÃO</button>
+  </div>
+
+<script>
+  const sim = document.getElementById('sim');
+  const nao = document.getElementById('nao');
+  const container = document.getElementById('fase1');
+
+  // LINK DO SITE HOSPEDADO NO GITHUB
+  const linkGithub = "https://jottanoel.github.io/sitenatal3/";
+
+  // PRIMEIRO SIM foge
+  sim.addEventListener('mouseenter', () => {
+    sim.style.position = 'absolute';
+    sim.style.left = Math.random() * 70 + '%';
+    sim.style.top = Math.random() * 70 + '%';
+  });
+
+  // PRIMEIRO NÃO → ÚLTIMA PERGUNTA
+  nao.addEventListener('click', () => {
+    container.innerHTML = `
+      <div class="titulo">
+        acha que acabou?<br>
+        aceita um presente de verdade?
+      </div>
+
+      <button id="novo-sim">NÃO</button>
+      <button id="novo-nao">SIM</button>
+    `;
+
+    const novoSim = document.getElementById('novo-sim');
+    const novoNao = document.getElementById('novo-nao');
+
+    // SEGUNDO SIM → REDIRECIONA
+    novoNao.addEventListener('click', () => {
+      window.location.href = linkGithub;
+    });
+
+    // SEGUNDO NÃO → PROVOCA
+    novoSim.addEventListener('click', () => {
+      novoSim.textContent = 'Tem certeza? 😏';
+    });
+  });
+</script>
+
+
+
+</body>
+</html>
